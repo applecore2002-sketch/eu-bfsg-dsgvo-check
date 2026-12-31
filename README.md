@@ -17,3 +17,17 @@ node bin/eu-bfsg-dsgvo-check.mjs ./index.html --json
 
 ## Scope Notice
 Automated static pre-check only — does not replace manual screen-reader/keyboard audits or formal legal counsel.
+
+## GitHub Action & Homebrew Install (v1.1.0)
+
+```yaml
+- uses: applecore2002-sketch/eu-bfsg-dsgvo-check@v1.1.0
+  with:
+    dir: './dist'
+    fail-on-error: 'true'
+```
+
+```bash
+brew tap applecore2002-sketch/tools
+brew install applecore2002-sketch/tools/eu-bfsg-dsgvo-check
+```

@@ -1,0 +1,35 @@
+name: 'EU BFSG & DSGVO Static HTML Check'
+description: 'Zero-dependency offline GitHub Action for German/EU BFSG (WCAG 2.2 AA), DSGVO Google Fonts/tracker leaks, and §5 DDG checks.'
+author: 'LocaFact Tools'
+
+branding:
+  icon: 'check-circle'
+  color: 'blue'
+
+inputs:
+  dir:
+    description: 'Directory containing built static HTML files to scan'
+    required: false
+    default: './dist'
+  fail-on-error:
+    description: 'Exit with code 1 when any HTML file fails critical BFSG/DSGVO rules'
+    required: false
+    default: 'true'
+  max-files:
+    description: 'Maximum HTML files to scan in one run (free MIT action cap)'
+    required: false
+    default: '100'
+
+outputs:
+  files-checked:
+    description: 'Number of HTML files audited'
+  fail-count:
+    description: 'Number of files with FAIL status'
+  avg-score:
+    description: 'Average overall compliance score (0-100)'
+  status:
+    description: 'pass or fail'
+
+runs:
+  using: 'node20'
+  main: 'action-entry.mjs'

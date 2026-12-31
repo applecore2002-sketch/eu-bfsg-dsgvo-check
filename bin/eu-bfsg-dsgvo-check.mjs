@@ -8,6 +8,10 @@ import path from 'node:path';
 import { auditHtmlDocument } from '../src/auditor.js';
 
 const args = process.argv.slice(2);
+if (args.includes('--help') || args.includes('-h')) {
+  console.log('Usage: eu-bfsg-dsgvo-check <page.html> [--json]');
+  process.exit(0);
+}
 const asJson = args.includes('--json');
 const fileArg = args.find((a) => !a.startsWith('--'));
 if (!fileArg) {
