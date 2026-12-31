@@ -1,0 +1,32 @@
+{
+  "name": "eu-bfsg-dsgvo-check",
+  "version": "1.0.0",
+  "description": "Zero-dependency offline pre-auditor for German/EU BFSG (EN 301 549 / WCAG 2.2 AA), DSGVO remote Google Fonts/tracker leaks, and §5 DDG Impressum.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./src/auditor.js",
+  "exports": {
+    ".": "./src/auditor.js"
+  },
+  "bin": {
+    "eu-bfsg-dsgvo-check": "./bin/eu-bfsg-dsgvo-check.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/auditor.test.mjs"
+  },
+  "keywords": [
+    "bfsg",
+    "wcag",
+    "eaa",
+    "en301549",
+    "dsgvo",
+    "gdpr",
+    "google-fonts",
+    "accessibility",
+    "impressum",
+    "zero-dependency"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
