@@ -285,7 +285,11 @@ export function contrastRatio(rgb1, rgb2) {
   const l2 = relativeLuminance(rgb2);
   const lighter = Math.max(l1, l2);
   const darker = Math.min(l1, l2);
-  return Math.round(((lighter + 0.05) / (darker + 0.05)) * 100) / 100;
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+export function formatContrastRatio(ratio) {
+  return (Math.round(ratio * 100) / 100).toFixed(2);
 }
 
 // ---------- Lightweight Attribute & Tag Helpers ----------
@@ -344,7 +348,8 @@ function detectStaticContrastIssues(html) {
         target: label.slice(0, 60),
         fg: fgMatch[1].trim(),
         bg: bgMatch[1].trim(),
-        ratio,
+        ratio: Number(formatContrastRatio(ratio)),
+        exactRatio: ratio,
         threshold,
       });
     }
